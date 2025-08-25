@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bali Event Society — Join the Society</title>
+  <meta name="description" content="Bali Event Society (BES) — a members-first WhatsApp community curating the best events across Bali. Join the Society." />
+  <style>
+    :root{
+      --bg:#0b0d10;        /* inky, cloak‑and‑dagger */
+      --card:#12151a;
+      --muted:#9aa3b2;
+      --text:#e8ecf1;
+      --accent:#e1b12c;    /* BES gold vibe */
+      --ok:#55efc4;
+      --danger:#ff7675;
+      --ring:0 0 0 2px rgba(225,177,44,.35);
+      --shadow:0 10px 25px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:radial-gradient(1200px 600px at 80% -10%, rgba(225,177,44,.07), transparent 60%), var(--bg);
+      color:var(--text);
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{
+      position:sticky;top:0;z-index:10;background:linear-gradient(180deg, rgba(11,13,16,.9), rgba(11,13,16,.6) 70%, transparent);
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(225,177,44,.12);
+    }
+    .nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.5px}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 20px rgba(225,177,44,.5)}
+    .nav a.btn{background:var(--accent);color:#1b1b1b;padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:var(--shadow)}
+    .nav a.btn:hover{filter:brightness(1.1)}
+
+    /* views */
+    .view{display:none}
+    .view.active{display:block}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:48px 24px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));border:1px solid rgba(225,177,44,.12);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+    h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:0 0 12px}
+    h2{font-size:22px;margin:0 0 14px}
+    p.lead{font-size:18px;color:var(--muted)}
+    .bullets{display:grid;gap:10px;margin:18px 0}
+    .bullets span{display:flex;align-items:flex-start;gap:10px}
+    .bullets .b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:rgba(225,177,44,.14);border:1px solid rgba(225,177,44,.25);font-size:13px}
+
+    /* sign-up card */
+    .signup{display:grid;gap:14px}
+    .field{display:grid;gap:6px}
+    label{font-size:13px;color:var(--muted)}
+    input, select{background:#0f1217;border:1px solid rgba(225,177,44,.22);border-radius:12px;color:var(--text);padding:12px 14px;outline:none}
+    input:focus{box-shadow:var(--ring);border-color:var(--accent)}
+    .disclaimer{font-size:12px;color:var(--muted)}
+    button.primary{background:var(--accent);border:0;color:#1b1b1b;font-weight:800;padding:12px 16px;border-radius:12px;cursor:pointer}
+    button.primary:hover{filter:brightness(1.1)}
+
+    /* calendar */
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0 18px}
+    .search{flex:1;min-width:220px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{border:1px solid rgba(225,177,44,.22);padding:8px 12px;border-radius:999px;cursor:pointer}
+    .chip.active{background:rgba(225,177,44,.18)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid rgba(225,177,44,.12);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    .card img{width:100%;height:180px;object-fit:cover;display:block}
+    .card .p{padding:14px}
+    .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+    .meta .pill{border:1px solid rgba(225,177,44,.22);padding:4px 8px;border-radius:999px}
+
+    /* event detail */
+    .event-hero{display:grid;grid-template-columns:1fr .8fr;gap:22px;margin:16px 0}
+    @media (max-width:900px){.event-hero{grid-template-columns:1fr}}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+    .kpi{background:var(--card);border:1px solid rgba(225,177,44,.12);border-radius:14px;padding:12px;text-align:center}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+    .ghost{background:transparent;border:1px solid rgba(225,177,44,.5);color:var(--accent);padding:12px 16px;border-radius:12px;cursor:pointer}
+
+    footer{padding:40px 24px;color:var(--muted);text-align:center;border-top:1px solid rgba(225,177,44,.12);margin-top:40px}
+    .small{font-size:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container">
+      <div class="brand"><span class="dot"></span> Bali Event Society</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#/calendar" class="link">Calendar</a>
+        <a href="#/" class="link">Join</a>
+        <a class="btn" id="joinTop" href="#">Join the WhatsApp</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Landing / Join -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="panel">
+          <h1>Join the Society</h1>
+          <p class="lead">A members-first WhatsApp network curating the most interesting nights, openings and cultural happenings across Bali. Minimal noise. Maximum signal. Cloak & dagger vibes.</p>
+          <div class="bullets">
+            <span><span class="b">✓</span> Handpicked events daily — no spam.</span>
+            <span><span class="b">✓</span> First-dibs invites & secret drops.</span>
+            <span><span class="b">✓</span> Trade tips with fellow hosts, artists & promoters.</span>
+          </div>
+          <div class="signup">
+            <div class="field">
+              <label for="email">Your email (for backup access)</label>
+              <input id="email" type="email" placeholder="you@domain.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="ref">Referral (optional)</label>
+              <input id="ref" type="text" placeholder="Who sent you?" />
+            </div>
+            <div class="field">
+              <label for="phrase">Entry phrase</label>
+              <input id="phrase" type="password" placeholder="Type the phrase…" />
+              <div class="disclaimer">Hint: It’s written in <a href="#/calendar">one of this week’s event descriptions</a>.</div>
+            </div>
+            <div class="cta-row">
+              <button class="primary" id="joinBtn">Enter via WhatsApp</button>
+              <button class="ghost" id="seeCalendar">See upcoming events</button>
+            </div>
+            <div class="disclaimer">By entering, you agree to our <a href="#" onclick="alert('Add a /terms page later')">house rules</a>. Keep things discreet.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>This week inside the Society</h2>
+          <div id="homePreview" class="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section id="view-calendar" class="view">
+      <h1>Upcoming Events</h1>
+      <div class="toolbar">
+        <input id="q" class="search" type="search" placeholder="Search by name, venue, area, tag…" />
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="calendarGrid" class="grid"></div>
+    </section>
+
+    <!-- Event Detail -->
+    <section id="view-event" class="view">
+      <div id="eventWrap"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Bali Event Society — © <span id="y"></span>. Curated by humans, not algorithms.</div>
+    <div class="small">Want your event listed? <a href="mailto:listings@balieventsociety.com?subject=List%20my%20event">Email listings@balieventsociety.com</a></div>
+  </footer>
+
+  <script>
+    // ======== CONFIG ========
+    const WHATSAPP_LINK = "https://wa.me/message/YOURGROUPINVITECODE"; // TODO replace with real invite link
+
+    // Minimal sample data (replace with live feed or CMS later)
+    const events = [
+      {
+        id: "secret-supper-seminyak",
+        name: "Secret Supper: House of Palms",
+        date: "2025-08-29T19:00:00+08:00",
+        end: "2025-08-29T23:00:00+08:00",
+        area: "Seminyak",
+        venue: "Hidden Villa",
+        tags: ["supperclub","invite-only"],
+        image: "https://images.unsplash.com/photo-1532635224-2ea7c499c3f0?q=80&w=1200&auto=format&fit=crop",
+        blurb: "Twelve seats. Vinyl all night. Garden cocktails.",
+        ticket_url: "https://example.com/tickets/secret-supper",
+        entry_phrase: "palmshadow"
+      },
+      {
+        id: "techno-cave-canggu",
+        name: "Techno in the Cave",
+        date: "2025-08-30T22:00:00+08:00",
+        end: "2025-08-31T04:00:00+08:00",
+        area: "Canggu",
+        venue: "The Quarry",
+        tags: ["club","underground"],
+        image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop",
+        blurb: "Berlin-grade system. Local selectors.",
+        ticket_url: "https://example.com/tickets/techno-cave",
+        entry_phrase: "lagoon"
+      },
+      {
+        id: "sunrise-vinyasa-ubud",
+        name: "Sunrise Vinyasa & Sound",
+        date: "2025-08-27T06:30:00+08:00",
+        end: "2025-08-27T08:00:00+08:00",
+        area: "Ubud",
+        venue: "Jungle Shala",
+        tags: ["wellness","sunrise"],
+        image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop",
+        blurb: "Dawn flow followed by gong bath.",
+        ticket_url: "https://example.com/tickets/vinyasa",
+        entry_phrase: "dawnchorus"
+      }
+    ];
+
+    // ======== UTILITIES ========
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const fmtDate = iso => new Date(iso).toLocaleString(undefined,{weekday:'short', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+
+    function navigate(){
+      const hash = location.hash || "#/";
+      const [_, path] = hash.split('#/');
+      $$('.view').forEach(v=>v.classList.remove('active'));
+      if(!path || path===""){ $('#view-home').classList.add('active'); renderHome(); }
+      else if(path.startsWith('calendar')){ $('#view-calendar').classList.add('active'); renderCalendar(); }
+      else if(path.startsWith('event')){ $('#view-event').classList.add('active'); const url = new URL(location.href); const id = new URLSearchParams(url.hash.split('?')[1]).get('id'); renderEvent(id); }
+      else { $('#view-home').classList.add('active'); }
+      window.scrollTo(0,0);
+    }
+
+    // ======== RENDERERS ========
+    function renderHome(){
+      const wrap = $('#homePreview');
+      const soon = events.slice().sort((a,b)=> new Date(a.date) - new Date(b.date)).slice(0,3);
+      wrap.innerHTML = soon.map(e=>cardHTML(e)).join('');
+      $('#joinTop').href = WHATSAPP_LINK;
+    }
+
+    function renderCalendar(){
+      const grid = $('#calendarGrid');
+      const q = ($('#q').value||'').toLowerCase().trim();
+      const actives = $$('#chips .chip.active').map(c=>c.dataset.tag);
+      const sorted = events.slice().sort((a,b)=> new Date(a.date) - new Date(b.date));
+      const filtered = sorted.filter(e=>{
+        const text = (e.name+e.area+e.venue+e.tags.join(' ')).toLowerCase();
+        const matchesText = !q || text.includes(q);
+        const matchesTags = actives.length===0 || actives.every(tag=> e.tags.includes(tag));
+        return matchesText && matchesTags;
+      });
+      grid.innerHTML = filtered.map(e=>cardHTML(e)).join('') || `<div class="panel">No matching events. Try clearing filters.</div>`;
+
+      // chips
+      const allTags = Array.from(new Set(events.flatMap(e=>e.tags))).sort();
+      const chips = $('#chips');
+      if(!chips.dataset.ready){
+        chips.innerHTML = allTags.map(t=>`<span class="chip" data-tag="${t}">#${t}</span>`).join('');
+        chips.addEventListener('click', e=>{ const chip = e.target.closest('.chip'); if(!chip) return; chip.classList.toggle('active'); renderCalendar(); });
+        chips.dataset.ready = true;
+      }
+    }
+
+    function renderEvent(id){
+      const e = events.find(x=>x.id===id) || events[0];
+      const el = $('#eventWrap');
+      el.innerHTML = `
+        <a href="#/calendar">← Back to calendar</a>
+        <div class="event-hero">
+          <img src="${e.image}" alt="${e.name}" style="width:100%;height:360px;object-fit:cover;border-radius:16px;border:1px solid rgba(225,177,44,.12)"/>
+          <div>
+            <h1 style="margin-top:0">${e.name}</h1>
+            <div class="meta" style="margin:8px 0 14px">
+              <span class="pill">${fmtDate(e.date)}</span>
+              <span>•</span>
+              <span>${e.venue}, ${e.area}</span>
+            </div>
+            <p class="lead">${e.blurb}</p>
+            <div class="kpis">
+              <div class="kpi"><div style="color:var(--muted);font-size:12px">When</div><div>${fmtDate(e.date)}</div></div>
+              <div class="kpi"><div style="color:var(--muted);font-size:12px">Where</div><div>${e.venue}, ${e.area}</div></div>
+              <div class="kpi"><div style="color:var(--muted);font-size:12px">Tags</div><div>#${e.tags.join(' #')}</div></div>
+            </div>
+            <div class="cta-row">
+              <a class="btn" style="display:inline-block" href="${e.ticket_url}" target="_blank" rel="noopener">Get tickets</a>
+              <button class="ghost" onclick="shareEvent('${e.id}')">Share</button>
+              <button class="ghost" onclick="location.href='#/'">Join the Society</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function cardHTML(e){
+      return `
+        <article class="card">
+          <a href="#/event?id=${e.id}"><img src="${e.image}" alt="${e.name}" loading="lazy"/></a>
+          <div class="p">
+            <div class="meta"><span class="pill">${new Date(e.date).toLocaleDateString(undefined,{month:'short', day:'numeric'})}</span><span>•</span><span>${e.area}</span></div>
+            <h3 style="margin:8px 0 4px"><a href="#/event?id=${e.id}">${e.name}</a></h3>
+            <div style="color:var(--muted);font-size:14px">${e.venue}</div>
+          </div>
+        </article>`
+    }
+
+    function shareEvent(id){
+      const e = events.find(x=>x.id===id);
+      const url = location.href.split('#')[0] + `#/event?id=${encodeURIComponent(e.id)}`;
+      const text = `${e.name} — ${fmtDate(e.date)} @ ${e.venue}, ${e.area}`;
+      if(navigator.share){ navigator.share({title:e.name, text, url}); return; }
+      navigator.clipboard.writeText(url); alert('Link copied to clipboard');
+    }
+
+    // ======== INIT ========
+    window.addEventListener('hashchange', navigate);
+    window.addEventListener('DOMContentLoaded', ()=>{
+      navigate();
+      $('#q')?.addEventListener('input', renderCalendar);
+      $('#seeCalendar').addEventListener('click', ()=> location.hash = '#/calendar');
+      $('#joinBtn').addEventListener('click', ()=>{
+        const phrase = $('#phrase').value.trim().toLowerCase();
+        const ok = events.some(e=> e.entry_phrase === phrase) || phrase==="bes"; // simple gate; adjust later
+        if(!ok){ alert('Entry phrase is incorrect. Peek at the calendar for clues.'); return; }
+        window.location.href = WHATSAPP_LINK; // off to WhatsApp
+      });
+      $('#joinTop').addEventListener('click', (e)=>{ e.currentTarget.href = WHATSAPP_LINK; });
+      $('#y').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
